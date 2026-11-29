@@ -2,6 +2,13 @@
 {
   "extends": "expo-module-scripts/tsconfig.base",
   "compilerOptions": {
+    // The base config resolves Expo packages to their raw sources ("expo-source"),
+    // which only type-checks inside the Expo monorepo. Use their published typings.
+    "customConditions": [],
+    // With incremental on, `expo-module clean` removes build/ but leaves .tsbuildinfo,
+    // so the next tsc run thinks it is up to date and emits nothing.
+    "incremental": false,
+    "rootDir": "./src",
     "outDir": "./build"
   },
   "include": ["./src"],

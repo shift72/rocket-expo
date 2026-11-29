@@ -2,6 +2,12 @@
 
 This is a thin wrapper over the Shift72 [`rocket-sdk-android`](https://github.com/shift72/rocket-sdk-android) and [`rocket-sdk-ios`](https://github.com/shift72/rocket-sdk-ios) native SDKs, easing use of them within Expo projects.
 
+## Requirements
+
+- Expo SDK 58 (React Native 0.88)
+- iOS / tvOS 16.4+
+- Android minSdk 24+
+
 ## Get started
 
 1. Install dependencies

@@ -101,8 +101,8 @@ class RocketExpoEventsDelegate {
         }
     }
     
-    //copied from ExpoModulesCore
     private func sendEvent(_ eventName: String, _ body: [String: Any?] = [:]) {
-      appContext.eventEmitter?.sendEvent(withName: eventName, body: body)
+      let module = appContext.moduleRegistry.get(moduleWithName: RocketExpoModule.moduleName) as? RocketExpoModule
+      module?.sendEvent(eventName, body)
     }
 }

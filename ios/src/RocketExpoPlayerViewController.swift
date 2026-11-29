@@ -62,8 +62,10 @@ class RocketExpoPlayerViewController: UIViewController {
     
     public override func viewDidAppear(_ animated: Bool) {
         self.eventDelegate.onFullscreenPlayerOpened()
+        // RocketPlayer delegate callbacks and the play() completion can arrive on a background
+        // thread; UIKit must be touched on the main thread or the app aborts.
         let delegate = RocketExpoPlayerDelegate(parentViewController: playerViewController, eventDelegate: eventDelegate) {
-            self.dismiss(animated: true)
+            DispatchQueue.main.async { self.dismiss(animated: true) }
         }
         self.player = RocketPlayer.init(player: playerView, hostname: self.hostname, delegate: delegate)
         self.player!.play(slug: self.slug, token: self.token) { maybeError in
@@ -74,14 +76,27 @@ class RocketExpoPlayerViewController: UIViewController {
             case let .some(error):
                 RocketExpoModule.loggerDelegate.error(message: "\(String(describing: Self.self)) error starting playback \(error.type): \(error.message)")
                 self.eventDelegate.onErrorPlaybackAborted(type: "generic")
-                self.dismiss(animated: true)
+                DispatchQueue.main.async { self.dismiss(animated: true) }
                 break
             }
         }
     }
     
     public override func viewWillDisappear(_ animated: Bool) {
-        self.player = nil
+        // Workaround for Shift72RocketSDK 0.6.2: RocketPlayer.deinit -> RocketPlayerManager.finit()
+        // -> asset.didSet does a DispatchQueue.main.sync, which aborts (deadlock) when the player is
+        // released on the main thread. Hand the last reference to a background queue so deinit runs
+        // there. The semaphore guarantees the main thread has dropped its reference first.
+        let released = DispatchSemaphore(value: 0)
+        do {
+            let player = self.player
+            self.player = nil
+            DispatchQueue.global(qos: .userInitiated).async {
+                released.wait()
+                withExtendedLifetime(player) {}
+            }
+        }
+        released.signal()
         self.eventDelegate.onFullscreenPlayerClosed()
     }
 }

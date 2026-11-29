@@ -1,5 +1,5 @@
 import { NativeModule, requireNativeModule } from 'expo';
-import { PlaybackConfig, RocketExpoModuleEvents } from './RocketExpo.types';
+import type { PlaybackConfig, RocketExpoModuleEvents } from './RocketExpo.types';
 
 declare class RocketExpoModule extends NativeModule<RocketExpoModuleEvents> {
   setupHostname(hostname: string): void;

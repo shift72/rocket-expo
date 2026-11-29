@@ -6,7 +6,6 @@
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
@@ -22,7 +21,6 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
       "package": "com.shift72.rocketexpo.example"
     },
@@ -35,13 +33,8 @@
         {
           "ios": {
             "useFrameworks": "dynamic"
-          },
-          "android": {
-            "kotlinVersion": "1.9.25",
-            "composeCompilerVersion": "1.5.15"
           }
-        },
-
+        }
       ],
       "../plugins/withDesugaringForRocket.js",
       "./plugins/withGoogleCastDynamic"

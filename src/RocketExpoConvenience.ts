@@ -1,5 +1,5 @@
-import { EventSubscription } from "expo-modules-core";
-import { PlaybackConfig, RocketExpoModuleEvents, RocketExpoPlaybackAbortError, RocketExpoPlaybackProgress } from "./RocketExpo.types";
+import type { EventSubscription } from "expo-modules-core";
+import type { PlaybackConfig, RocketExpoModuleEvents, RocketExpoPlaybackAbortError, RocketExpoPlaybackProgress } from "./RocketExpo.types";
 import RocketExpoModule from "./RocketExpoModule";
 
 export function openPlayerFullscreenWithEvents(config: PlaybackConfig, events: Partial<RocketExpoModuleEvents>) {

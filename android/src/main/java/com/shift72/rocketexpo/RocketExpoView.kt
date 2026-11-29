@@ -15,7 +15,6 @@ import com.shift72.mobile.rocketsdk.player.RocketPlayerListener
 import com.shift72.mobile.rocketsdk.player.RocketSurface
 import com.shift72.rocketexpo.RocketExpoModule.PlaybackConfig
 import expo.modules.kotlin.AppContext
-import expo.modules.kotlin.viewevent.EventDispatcher
 import expo.modules.kotlin.views.ExpoView
 import com.shift72.mobile.rocketsdk.R as RocketSdkR
 
@@ -60,7 +59,7 @@ class RocketExpoView(context: Context, appContext: AppContext) : ExpoView(contex
 
 
     if (hostname.isEmpty()){
-      appContext.errorManager?.reportWarningToLogBox("you must set a hostname")
+      appContext.jsLogger?.warn("you must set a hostname")
     }
     assert(!hostname.isEmpty()) {"you must set a hostname"}
 

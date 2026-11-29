@@ -7,9 +7,9 @@
   "scripts": {
     "build": "expo-module build",
     "clean": "expo-module clean",
-    "lint": "expo-module lint",
+    "lint": "eslint src/",
     "test": "expo-module test",
-    "prepare": "expo-module prepare",
+    "prepare": "expo-module clean && tsc",
     "prepublishOnly": "expo-module prepublishOnly",
     "expo-module": "expo-module",
     "open:ios": "xed example/ios",
@@ -31,16 +31,15 @@
   "author": "Clint <clint@indiereign.com> (https://github.com/clint7)",
   "license": "MIT",
   "homepage": "https://github.com/shift72/rocket-expo#readme",
-  "dependencies": {
-    "expo": "^52.0.38",
-    "react": "^18.3.1",
-    "react-native": "^0.76.6"
-  },
   "devDependencies": {
-    "@types/react": "~19.1.0",
-    "expo-module-scripts": "^5.0.7",
-    "expo": "^52.0.38",
-    "react-native": "^0.76.6"
+    "@types/react": "~19.3.0",
+    "eslint": "~9.39.4",
+    "eslint-config-universe": "^16.1.2",
+    "expo": "^58.1.0",
+    "expo-module-scripts": "^56.0.8",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "typescript": "~6.0.3"
   },
   "peerDependencies": {
     "expo": "*",
