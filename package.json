@@ -1,6 +1,6 @@
 {
   "name": "rocket-expo",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "A react native wrapper for Shift72's RocketSDK",
   "main": "build/index.js",
   "types": "build/index.d.ts",
@@ -35,15 +35,15 @@
   "devDependencies": {
     "@types/react": "~19.3.0",
     "eslint": "~9.39.4",
-    "eslint-config-universe": "^16.1.2",
-    "expo": "^58.1.0",
-    "expo-module-scripts": "^56.0.8",
-    "react": "19.3.0",
-    "react-native": "0.88.1",
+    "eslint-config-universe": "~16.1.2",
+    "expo": "~58.1.0",
+    "expo-module-scripts": "~56.0.8",
+    "react": "~19.3.0",
+    "react-native": "~0.88.1",
     "typescript": "~6.0.3"
   },
   "peerDependencies": {
-    "expo": "*",
+    "expo": ">=58.0.0",
     "react": "*",
     "react-native": "*"
   }
