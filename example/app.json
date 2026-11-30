@@ -36,6 +36,12 @@
           }
         }
       ],
+      [
+        "expo-asset",
+        {
+          "assets": []
+        }
+      ],
       "../plugins/withDesugaringForRocket.js",
       "./plugins/withGoogleCastDynamic"
     ]
